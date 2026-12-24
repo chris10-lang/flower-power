@@ -16,12 +16,12 @@ public class XrayHubClient implements ClientModInitializer {
         KeyMapping.Category category = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath("xrayhub", "main"));
         KeyMapping menu = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.xrayhub.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, category));
+                "key.xrayhub.openmenu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, category));
         KeyMapping toggle = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.xrayhub.toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_X, category));
 
         // To add a future mod to the menu, add one register(...) line like this.
-        ModRegistry.register("Block X-Ray", "Choose which blocks stay visible", BlockSelectScreen::new);
+        ModRegistry.register("Block ESP", "Choose which blocks are highlighted", BlockSelectScreen::new);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (menu.consumeClick()) {
@@ -30,6 +30,7 @@ public class XrayHubClient implements ClientModInitializer {
             while (toggle.consumeClick()) {
                 XrayState.toggle();
             }
+            EspRenderer.tick(client);
         });
 
         XrayState.load();

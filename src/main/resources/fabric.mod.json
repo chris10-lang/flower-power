@@ -3,7 +3,7 @@
   "id": "xrayhub",
   "version": "1.0.0",
   "name": "XRay Hub",
-  "description": "Selectable block X-ray with a mod menu for future modules.",
+  "description": "Selectable block ESP with a mod menu for future modules.",
   "environment": "client",
   "entrypoints": { "client": ["com.example.xrayhub.XrayHubClient"] },
   "mixins": ["xrayhub.mixins.json"],
@@ -12,6 +12,5 @@
     "minecraft": "1.21.11",
     "java": ">=21",
     "fabric-api": "*"
-  },
-  "breaks": { "sodium": "*" }
+  }
 }

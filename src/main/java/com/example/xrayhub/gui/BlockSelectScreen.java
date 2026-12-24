@@ -41,6 +41,10 @@ public class BlockSelectScreen extends Screen {
         addRenderableWidget(search);
 
         int y = height - 26, x = width / 2 - 154;
+        addRenderableWidget(Button.builder(tracerLabel(), button -> {
+            XrayState.toggleTracers();
+            button.setMessage(tracerLabel());
+        }).bounds(width / 2 + 106, 23, 90, 20).build());
         addRenderableWidget(Button.builder(toggleLabel(), button -> {
             XrayState.toggle();
             button.setMessage(toggleLabel());
@@ -55,7 +59,11 @@ public class BlockSelectScreen extends Screen {
     }
 
     private Component toggleLabel() {
-        return Component.literal("X-ray: " + (XrayState.isEnabled() ? "ON" : "OFF"));
+        return Component.literal("ESP: " + (XrayState.isEnabled() ? "ON" : "OFF"));
+    }
+
+    private Component tracerLabel() {
+        return Component.literal("Tracers: " + (XrayState.tracers() ? "ON" : "OFF"));
     }
 
     private void filter() {
@@ -93,7 +101,7 @@ public class BlockSelectScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
         super.render(g, mouseX, mouseY, delta);
-        g.drawCenteredString(font, "Click blocks to keep visible (green = selected)", width / 2, 8, 0xFFFFFFFF);
+        g.drawCenteredString(font, "Click blocks to highlight (green = selected)", width / 2, 8, 0xFFFFFFFF);
         for (int i = 0; i < rows() * columns(); i++) {
             int index = scroll * columns() + i;
             if (index >= shown.size()) break;
@@ -134,7 +142,6 @@ public class BlockSelectScreen extends Screen {
 
     @Override
     public void onClose() {
-        XrayState.reloadChunks();
         minecraft.setScreen(parent);
     }
 

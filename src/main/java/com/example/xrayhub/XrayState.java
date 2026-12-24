@@ -3,7 +3,6 @@ package com.example.xrayhub;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -22,6 +21,22 @@ public final class XrayState {
     // Replaced as a whole on every change, because chunk threads read it.
     private static volatile Set<String> ids = Set.of();
     private static volatile Set<Block> blocks;
+    private static final Path NO_TRACERS = FabricLoader.getInstance().getConfigDir().resolve("xrayhub-no-tracers");
+    private static boolean tracers = !Files.exists(NO_TRACERS);
+
+    public static boolean tracers() {
+        return tracers;
+    }
+
+    public static void toggleTracers() {
+        tracers = !tracers;
+        try {
+            if (tracers) Files.deleteIfExists(NO_TRACERS);
+            else Files.writeString(NO_TRACERS, "");
+        } catch (IOException e) {
+            System.err.println("[XRay Hub] Could not save config: " + e);
+        }
+    }
 
     public static boolean isEnabled() {
         return enabled;
@@ -53,7 +68,7 @@ public final class XrayState {
 
     public static void toggle() {
         enabled = !enabled;
-        reloadChunks();
+        EspRenderer.reset();
     }
 
     public static void flip(Block block) {
@@ -79,12 +94,8 @@ public final class XrayState {
     private static void set(Set<String> next) {
         ids = Set.copyOf(next);
         blocks = null;
+        EspRenderer.reset();
         save();
-    }
-
-    public static void reloadChunks() {
-        Minecraft client = Minecraft.getInstance();
-        if (client.level != null) client.levelRenderer.allChanged();
     }
 
     public static void load() {
