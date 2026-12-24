@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.example.xrayhub.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["SectionCompilerMixin", "BlockMixin", "LevelRendererMixin", "MinecraftMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
