@@ -33,7 +33,7 @@ public class XrayHubClient implements ClientModInitializer {
             EspRenderer.tick(client);
         });
 
-        XrayState.load(); XrayState.load();
+        XrayState.load(); OreSim.init();
     }
 }
 
