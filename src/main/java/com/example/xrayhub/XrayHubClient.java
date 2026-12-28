@@ -36,3 +36,4 @@ public class XrayHubClient implements ClientModInitializer {
         XrayState.load();
     }
 }
+OreSim.init();
